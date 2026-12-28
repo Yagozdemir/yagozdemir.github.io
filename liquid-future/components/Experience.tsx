@@ -38,7 +38,8 @@ export default function Experience() {
   const go = useRef<(i:number)=>void>(()=>{});
   const [p, setProgress] = useState(0);
   const [en, setEn] = useState(false);
-  const [reduced, setReduced] = useState(false);
+  // Animasyonlar işletim sisteminin "hareketi azalt" ayarından bağımsız çalışır.
+  const reduced: boolean = false;
   const [webgl, setWebgl] = useState(false);
   const [drawn,setDrawn]=useState(false);
   const [detail, setDetail] = useState<number|null>(null);
@@ -63,15 +64,10 @@ export default function Experience() {
   ];
   useEffect(()=>{ document.documentElement.lang = en ? "en" : "tr"; },[en]);
   useEffect(()=>{
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = ()=>setReduced(media.matches);
-    sync();
-    media.addEventListener("change",sync);
     const gl = document.createElement("canvas").getContext("webgl2");
     setWebgl(!!gl);
     if(!gl)setDrawn(true);
     gl?.getExtension("WEBGL_lose_context")?.loseContext();
-    return ()=>media.removeEventListener("change",sync);
   },[]);
   useEffect(()=>{
     if(reduced){

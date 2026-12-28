@@ -127,7 +127,7 @@
   .lf-experience .lf-copy[data-phase="0"] .lf-description {margin-top:clamp(12px,2dvh,20px)}
   .lf-experience[data-phase="0"] .lf-world {mask-image:linear-gradient(0deg,transparent 10%,#0009 34%,black 54%,black 85%,transparent)}
 }
-@media(prefers-reduced-motion:no-preference){
+@media all{
   .lf-experience .lf-copy[data-phase="0"] .lf-title span {animation-name:resolveName;animation-duration:.52s}
   @keyframes resolveName {
     from {opacity:.1;transform:translateY(.15em)}

@@ -671,18 +671,6 @@ button:focus-visible, a:focus-visible {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .lf-copy {
-    animation: none;
-  }
-}
-
 .lf-frames { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .lf-frame { position: absolute; inset: 0; pointer-events: none; transition: opacity 120ms linear, clip-path 120ms linear; }
 .lf-frame[data-active=true] .lf-copy { pointer-events: auto; }
@@ -783,7 +771,7 @@ body:has(dialog[open]) {overflow:hidden}
 .lf-experience[data-phase="3"] {--scene-glow:#254e8c;--scene-accent:#b0caff}
 .lf-experience[data-phase="4"] {--scene-glow:#483576;--scene-accent:#dfc8ff}
 .lf-experience[data-phase="5"] {--scene-glow:#57434d;--scene-accent:#ffdcc6}
-@media(prefers-reduced-motion:no-preference){
+@media all{
   .lf-experience {transition:--scene-glow .75s ease,--scene-accent .6s ease}
 }
 .lf-tide {
@@ -852,7 +840,7 @@ body:has(dialog[open]) {overflow:hidden}
 .lf-contact a:first-child {grid-column:1/-1}
 .lf-links a,.lf-links button {transition:transform .3s ease,background-color .3s,color .3s}
 .lf-links :is(a,button):hover {transform:translateY(-3px)}
-@media(prefers-reduced-motion:no-preference){
+@media all{
   .lf-copy[data-phase="0"] .lf-title span {animation:unveil .86s cubic-bezier(.2,.7,.2,1) backwards}
   .lf-copy[data-phase="0"] .lf-title span+span {animation-delay:.12s}
   @keyframes unveil {
@@ -865,7 +853,7 @@ body:has(dialog[open]) {overflow:hidden}
   .lf-stage::before {background:linear-gradient(0deg,#03091bf5 8%,#030b22ed 41%,#030b2285 56%,transparent 73%,#040d2199)}
   .lf-experience[data-phase="3"] .lf-stage::before {background:linear-gradient(0deg,#03091bf5 8%,#030b22ed 48%,#030b2299 65%,transparent 85%)}
 }
-@media(prefers-reduced-motion:reduce), (forced-colors:active) {
+@media(forced-colors:active) {
   .lf-tide svg {animation:none}
   .lf-copy[data-phase="0"] .lf-title span:nth-child(2){color:inherit}
 }

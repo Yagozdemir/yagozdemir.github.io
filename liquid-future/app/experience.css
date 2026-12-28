@@ -1,5 +1,5 @@
 .intro {display:none}
-@media(prefers-reduced-motion:no-preference){
+@media all{
   .lf-experience {--reveal-x:67%;--reveal-y:49%}
   .intro {position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#10396a,#061938 45%,#030b1c 85%);animation:failOpen .3s 4s forwards}
   .intro-mark {position:relative;display:grid;justify-items:center;gap:26px}
@@ -144,7 +144,7 @@
   .lf-project-card .project-label small {font-size:.72rem}
 }
 .lf-reduced .lf-copy[data-phase="3"] {width:auto}
-@media(prefers-reduced-motion:no-preference){
+@media all{
   .project-arrow {transition:transform .24s ease}
   .lf-project-card:is(:hover,:focus-visible) .project-arrow {transform:translate(3px,-3px)}
 }
