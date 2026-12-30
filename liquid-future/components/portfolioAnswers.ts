@@ -1,11 +1,12 @@
-export type Topic = "web" | "desk" | "robot" | "site";
+export type Topic = "web" | "desk" | "robot" | "cyber" | "site";
 export type Reply = {text:string; topic?:Topic; links?:[string,string][]};
 export type Profile = {github:string;linkedin:string;mail:string};
-const titles:Record<Topic,string>={web:"WebScope",desk:"DeskFlow",robot:"Build a Rescue Robot",site:"yagozdemir"};
+const titles:Record<Topic,string>={web:"WebScope",desk:"DeskFlow",robot:"Build a Rescue Robot",cyber:"siber-olay-simulatoru",site:"yagozdemir"};
 const matchers:Record<Topic,RegExp>={
   web:/\b(web\s*sc[oau]p|lighthouse|site performans|web analiz|website diagnostics)/,
   desk:/\b(desk\s*flow|itsm|servis masas|service desk|sla\b)/,
   robot:/\b(robot|roblox|rescue|oyun|game\b|luau)/,
+  cyber:/\b(siber|cyber|simulator|gece nobeti|night watch|guvenlik oyun)/,
   site:/\b(bu site|bu sayfa|portfolyo sitesi|this site|this website|three\.?js|webgl)/
 };
 
@@ -13,12 +14,14 @@ const descriptions:Record<Topic,[string,string]>={
   web:["WebScope, bir sitenin neden yavaşladığını araştıran yerel bir analiz aracı. DNS, bağlantı ve sunucu yanıt sürelerini ayırıyor. Lighthouse testlerini çalıştırıp iki raporu karşılaştırabiliyorsun.","WebScope is a local website diagnostics tool. It breaks down DNS, connection and server response times and lets you run Lighthouse and compare two reports."],
   desk:["DeskFlow, teknik destek ekipleri için bir servis masası. Talepleri, olayları ve ekipmanları aynı yerde topluyor. Ekip, SLA sürelerine bakarak hangi talebe önce dönmesi gerektiğini görebiliyor.","DeskFlow is a service desk for IT teams. It brings tickets, incidents and equipment together, with SLA tracking to help teams prioritize requests."],
   robot:["Build a Rescue Robot, Yağız’ın geliştirdiği bir Roblox oyunu. Mars’ta toprağın altından robot çıkarıp üssüne taşıyorsun, robotlar da para kazandırıyor. 21 çeşit robot var. Oyun Roblox’ta yayında (16+).","Build a Rescue Robot is Yağız’s Roblox game, live now (16+). You dig robots out of the ground on Mars, haul them to your base and let them earn. There are 21 robots."],
+  cyber:["Siber Olay Müdahale Simülatörü (Gece Nöbeti), tarayıcıda oynanan bir eğitim oyunu. Güvenlik operatörü olarak kayıtları okuyup süre dolmadan izole etme, engelleme ya da yok sayma kararı veriyorsun. Veriler kurgu.","The Cyber Incident Response Simulator (Night Watch) is a browser training game. As a security operator you read the logs and decide to isolate, block or ignore before time runs out. All data is fictional."],
   site:["Bu portfolyoda kaydırma hareketi 3D kamerayı kontrol ediyor. Her sahnenin farklı bir görseli var. AI Lab’deki noktalar, örnek destek taleplerini temsil ediyor.","Scrolling drives a 3D camera through six scenes. Each has its own visual. The points in AI Lab represent sample support tickets."]
 };
 const stacks:Record<Topic,[string,string]>={
   web:["WebScope, Node.js ve SQLite kullanıyor. Arayüz JavaScript modülleriyle oluşturuldu. Performans testleri için Lighthouse kullanılıyor.","WebScope uses Node.js, SQLite and JavaScript modules, with Lighthouse for performance testing."],
   desk:["DeskFlow’un arayüzü JavaScript ile geliştirildi. Projenin odağı talep yönetimi, SLA takibi ve BT hizmet süreçleri.","DeskFlow uses JavaScript for its interface, focusing on ticket management, SLA tracking and IT service workflows."],
   robot:["Yağız oyunu Roblox Studio’da geliştiriyor. Oyun mantığını Luau ile yazıyor, bilgisayarda ve telefonda akıcılık üzerinde çalışmaya devam ediyor.","Yağız built the game with Roblox Studio and Luau and keeps improving performance on computers and phones."],
+  cyber:["Simülatör JavaScript, HTML ve CSS ile yazıldı; kurulum gerektirmiyor. Yağız yapay zekâ araçlarıyla birlikte geliştirdi.","The simulator is written in JavaScript, HTML and CSS and needs no installation. Yağız built it with AI tools."],
   site:["Bu site Next.js ve TypeScript ile geliştirildi. 3D sahneler için Three.js ve React Three Fiber, kaydırma için GSAP ve Lenis kullanılıyor.","This site uses Next.js and TypeScript, Three.js and React Three Fiber for 3D, and GSAP and Lenis for scrolling."]
 };
 function normalize(s:string){
@@ -44,18 +47,20 @@ export function answer(input:string,en:boolean,profile:Profile,previous?:Topic):
     const links:[string,string][]=[];
     if(topic==="desk")links.push(["Demo","https://yagozdemir.github.io/DeskFlow/"]);
     if(topic==="robot")links.push(["Roblox","https://www.roblox.com/games/120331963177308"]);
+    if(topic==="cyber")links.push(["Demo","https://yagozdemir.github.io/siber-olay-simulatoru/"]);
     if(topic!=="robot")links.push(["GitHub",profile.github+"/"+(topic==="site"?"yagozdemir.github.io":titles[topic])]);
     let text=tech?stacks[topic][lang]:descriptions[topic][lang];
     if(demo||repo){
       if(topic==="robot")text=say("Oyun Roblox’ta yayında, aşağıdaki bağlantıdan oynayabilirsin. Kaynak kodu paylaşıma açık değil.","The game is live on Roblox; use the link below to play. The source code isn’t public.");
       else if(topic==="web"&&demo)text=say("WebScope bilgisayarında çalışıyor. Kurulum adımları GitHub’daki README dosyasında.","WebScope runs locally. See the GitHub README for setup instructions.");
       else if(topic==="desk"&&demo)text=say("DeskFlow’un canlı demosunu aşağıdaki bağlantıdan açabilirsin.","You can try DeskFlow using the live demo below.");
+      else if(topic==="cyber"&&demo)text=say("Simülatörü aşağıdaki bağlantıdan tarayıcıda oynayabilirsin.","Play the simulator in your browser using the link below.");
       else if(repo)text=say(titles[topic]+" deposunu GitHub’da açabilirsin.","Open the "+titles[topic]+" repository on GitHub.");
     }
     return {text,topic,links};
   }
   if(/\b(proje|project|eser|calismalari|neler yapti|portfolio|portfolyo|what has)/.test(q))
-    return {text:say("Yağız’ın üç seçili projesi var.\n\nWebScope · Site performansı ve rapor karşılaştırma\nDeskFlow · BT destek talepleri ve SLA takibi\nBuild a Rescue Robot · Roblox’ta yayında olan robot oyunu\n\nHangisini merak ediyorsun?","Three selected projects\n\nWebScope · Website diagnostics\nDeskFlow · IT service management\nBuild a Rescue Robot · A robot game, live on Roblox\n\nWhich one should we explore?")};
+    return {text:say("Yağız’ın dört seçili projesi var.\n\nWebScope · Site performansı ve rapor karşılaştırma\nDeskFlow · BT destek talepleri ve SLA takibi\nBuild a Rescue Robot · Roblox’ta yayında olan robot oyunu\nGece Nöbeti · Siber olay müdahale oyunu\n\nHangisini merak ediyorsun?","Four selected projects\n\nWebScope · Website diagnostics\nDeskFlow · IT service management\nBuild a Rescue Robot · A robot game, live on Roblox\nNight Watch · Cyber incident response game\n\nWhich one should we explore?")};
   if(repo)return {text:say("Yağız’ın yayınladığı kodları GitHub profilinde bulabilirsin.","Find Yağız’s public repositories on GitHub."),links:[contact[2]]};
   if(/\b(ai lab|knn|k nn|komsu|siniflandir|algoritma|classifier|neighbor)/.test(q))
     return {text:say("AI Lab’deki k-NN deneyi, 26 temsili destek talebini karşılaştırıyor. Kullanıcı sayısı ve iş akışına etki açısından en yakın k örnek oy veriyor. Modeli ayarla düğmesiyle k değerini değiştirebilirsin.","AI Lab compares 26 sample support tickets. The k closest cases by affected users and impact vote on priority. Use Adjust model to change k.")};

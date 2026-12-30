@@ -118,7 +118,7 @@ function History(){
   </>;
 }
 
-const previews=["webscope.png","deskflow-cover.webp","build-a-rescue-robot-cover.webp"];
+const previews=["webscope.png","deskflow-cover.webp","build-a-rescue-robot-cover.webp","night-watch-cover.webp"];
 function Screens(){
   const textures=useLoader(THREE.TextureLoader,previews.map(file=>(process.env.NEXT_PUBLIC_BASE_PATH||"")+"/projects/"+file));
   return <>{textures.map((map,i)=><group key={i}>
@@ -165,7 +165,7 @@ function sceneAnchor(group:THREE.Object3D,scene:number,i:number,out:THREE.Vector
       return group.localToWorld(out);
     }
     case 3:
-      return group.children[i%3].localToWorld(out.set(((i%4)-1.5)*.67,(Math.floor(i/12)-1)*.52,.055));
+      return group.children[i%previews.length].localToWorld(out.set(((i%4)-1.5)*.67,(Math.floor(i/12)-1)*.52,.055));
     case 4:
       return group.children[0].localToWorld(out.copy(networkNodes[i%networkNodes.length]));
     default:{
@@ -278,8 +278,8 @@ function Journey({progress:p,model,onReady}:Props){
       work.rotation.y-=.26;
       work.children.forEach((screen,i)=>{
         const fan=step(p,.47,.61);
-        screen.position.set((i-1)*(.42+fan*.29),(1-i)*(.51+fan*.28)+.05*Math.sin(t+i),(.52-i*.52));
-        screen.rotation.z=(i-1)*.13;
+        screen.position.set((i-1.5)*(.31+fan*.21),(1.5-i)*(.39+fan*.22)+.05*Math.sin(t+i),(.6-i*.4));
+        screen.rotation.z=(i-1.5)*.1;
       });
     }
     if(plane.visible){

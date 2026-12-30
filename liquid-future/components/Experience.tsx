@@ -14,13 +14,16 @@ import LiquidWorld from "./LiquidWorld";
 import Intro from "./Intro";
 
 import {cuts,stops,last,sceneOffset,sceneWipe} from "./timeline";
-const projects = ["WebScope", "DeskFlow", "Build a Rescue Robot"];
-const projectNotes = {
-  tr: ["Web performansı ve rapor karşılaştırma","Destek talepleri ve SLA takibi","Mars’ta robot kazma ve üs kurma"],
-  en: ["Web performance and report comparison","Support tickets and SLA tracking","Digging up robots on Mars and building a base"],
+const projectNames = {
+  tr: ["WebScope", "DeskFlow", "Build a Rescue Robot", "Gece Nöbeti"],
+  en: ["WebScope", "DeskFlow", "Build a Rescue Robot", "Night Watch"],
 };
-const covers = ["webscope.png", "deskflow-cover.webp", "build-a-rescue-robot-cover.webp"];
-const stacks = ["Node.js / SQLite","ITSM / JavaScript","Roblox / Luau"];
+const projectNotes = {
+  tr: ["Web performansı ve rapor karşılaştırma","Destek talepleri ve SLA takibi","Mars’ta robot kazma ve üs kurma","Siber olay müdahale oyunu"],
+  en: ["Web performance and report comparison","Support tickets and SLA tracking","Digging up robots on Mars and building a base","Cyber incident response game"],
+};
+const covers = ["webscope.png", "deskflow-cover.webp", "build-a-rescue-robot-cover.webp", "night-watch-cover.webp"];
+const stacks = ["Node.js / SQLite","ITSM / JavaScript","Roblox / Luau","JavaScript / HTML / CSS"];
 const mail = "yagozdemir0@gmail.com";
 const github = "https://github.com/Yagozdemir";
 const linkedin = "https://www.linkedin.com/in/yağız-özdemir-2a224a31a/";
@@ -38,6 +41,7 @@ export default function Experience() {
   const go = useRef<(i:number)=>void>(()=>{});
   const [p, setProgress] = useState(0);
   const [en, setEn] = useState(false);
+  const projects = projectNames[en?"en":"tr"];
   // Animasyonlar işletim sisteminin "hareketi azalt" ayarından bağımsız çalışır.
   const reduced: boolean = false;
   const [webgl, setWebgl] = useState(false);
@@ -51,14 +55,14 @@ export default function Experience() {
     ["Software developer · Ankara","Yağız","Özdemir.","I’m a software developer with a background in IT support. I build web apps and games, and my current focus is AI engineering."],
     ["About me","Code and","curiosity.","Working in IT taught me to ask where people get stuck. I start with that same question whether someone is opening a ticket in DeskFlow or digging up their first robot in my game."],
     ["My background","Experience","& education.","At Bilkent Kurumsal Çözümler, I helped people use Zirve accounting software. I also studied front-end development at BilgeAdam."],
-    ["Selected work","My projects.","","Explore WebScope, a service desk and a Roblox game."],
+    ["Selected work","My projects.","","Explore WebScope, a service desk, a Roblox game and a security simulator."],
     ["Interactive experiments","AI Lab","","Ask about my work or pick a sample ticket to see how k-NN predicts its priority."],
     ["Contact","Say hi.","","If you have a question or just want to say hello, drop me a line."]
   ] : [
     ["Yazılım geliştirici · Ankara","Yağız","Özdemir.","IT destek geçmişi olan bir yazılımcıyım. Web uygulamaları ve oyun geliştiriyorum; şu an odağım yapay zekâ mühendisliği."],
     ["Hakkımda","Kod ve","merak.","Teknik destek bana önce kullanıcının nerede takıldığını sormayı öğretti. DeskFlow’da bir destek talebini açarken de oyunumda ilk robotu çıkarırken de aynı soruyla başlıyorum."],
     ["Yolculuğum","Deneyim","ve eğitim.","Bilkent Kurumsal Çözümler’de Zirve kullanıcılarına yazılım desteği verdim. BilgeAdam’da front-end geliştirme eğitimi aldım."],
-    ["Seçili çalışmalar","Projelerim.","","Web analizi, teknik destek ve oyun geliştirme üzerine üç projem."],
+    ["Seçili çalışmalar","Projelerim.","","Web analizi, teknik destek, oyun geliştirme ve siber güvenlik üzerine dört projem."],
     ["İnteraktif deneyler","AI Lab","","Asistana beni sor ya da bir destek talebi seçip k-NN modelinin öncelik tahminini gör."],
     ["İletişim","Selam ver.","","Bir şey sormak ya da sadece tanışmak istersen bana yazabilirsin."]
   ];

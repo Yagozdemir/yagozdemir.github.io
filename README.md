@@ -23,6 +23,7 @@ Yön tuşlarıyla sahneler arasında gezinebilir, **Home** ve **End** ile ilk ve
 | --- | --- | --- |
 | [WebScope](https://github.com/Yagozdemir/WebScope) | Web performansını ölçer ve iki raporu karşılaştırır. | Node.js, SQLite, Lighthouse |
 | [DeskFlow](https://github.com/Yagozdemir/DeskFlow) · [Demo](https://yagozdemir.github.io/DeskFlow/) | Destek taleplerini, SLA sürelerini ve ekipmanları takip eder. | JavaScript |
+| [Siber Olay Simülatörü](https://github.com/Yagozdemir/siber-olay-simulatoru) · [Oyna](https://yagozdemir.github.io/siber-olay-simulatoru/) | Uyarıları inceleyip süre dolmadan müdahale kararı verilen eğitim oyunu. | JavaScript |
 | Build a Rescue Robot | Mars’ta robot kazıp üs kurulan oyun. [Roblox’ta yayında](https://www.roblox.com/games/120331963177308) (16+). | Roblox Studio, Luau |
 
 ## Yerel geliştirme
