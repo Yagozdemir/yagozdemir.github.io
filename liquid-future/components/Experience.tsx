@@ -16,8 +16,8 @@ import Intro from "./Intro";
 import {cuts,stops,last,sceneOffset,sceneWipe} from "./timeline";
 const projects = ["WebScope", "DeskFlow", "Build a Rescue Robot"];
 const projectNotes = {
-  tr: ["Web performansı ve rapor karşılaştırma","Destek talepleri ve SLA takibi","Roblox’ta robot tasarımı ve kurtarma"],
-  en: ["Web performance and report comparison","Support tickets and SLA tracking","Robot building and rescue in Roblox"],
+  tr: ["Web performansı ve rapor karşılaştırma","Destek talepleri ve SLA takibi","Mars’ta robot kazma ve üs kurma"],
+  en: ["Web performance and report comparison","Support tickets and SLA tracking","Digging up robots on Mars and building a base"],
 };
 const covers = ["webscope.png", "deskflow-cover.webp", "build-a-rescue-robot-cover.webp"];
 const stacks = ["Node.js / SQLite","ITSM / JavaScript","Roblox / Luau"];
@@ -48,15 +48,15 @@ export default function Experience() {
   const wipe = reduced ? null : sceneWipe(p);
   const labels = en ? ["Home","About me","Experience","Projects","AI Lab","Contact"] : ["Ana sayfa","Hakkımda","Deneyim","Projeler","AI Lab","İletişim"];
   const scenes = en ? [
-    ["Software developer · Ankara","Yağız","Özdemir.","I’m a software developer with a background in IT support. My current focus is AI engineering."],
-    ["About me","Code and","curiosity.","Working in IT taught me to ask where people get stuck. That question guides how I design interfaces, from DeskFlow’s support tickets to the controls in my Roblox game."],
+    ["Software developer · Ankara","Yağız","Özdemir.","I’m a software developer with a background in IT support. I build web apps and games, and my current focus is AI engineering."],
+    ["About me","Code and","curiosity.","Working in IT taught me to ask where people get stuck. I start with that same question whether someone is opening a ticket in DeskFlow or digging up their first robot in my game."],
     ["My background","Experience","& education.","At Bilkent Kurumsal Çözümler, I helped people use Zirve accounting software. I also studied front-end development at BilgeAdam."],
     ["Selected work","My projects.","","Explore WebScope, a service desk and a Roblox game."],
     ["Interactive experiments","AI Lab","","Ask about my work or pick a sample ticket to see how k-NN predicts its priority."],
     ["Contact","Say hi.","","If you have a question or just want to say hello, drop me a line."]
   ] : [
-    ["Yazılım geliştirici · Ankara","Yağız","Özdemir.","IT destek deneyimi olan bir yazılımcıyım. Şu an odağım yapay zekâ mühendisliği."],
-    ["Hakkımda","Kod ve","merak.","Teknik destek bana önce kullanıcının nerede takıldığını sormayı öğretti. DeskFlow’da bir destek talebinin nasıl açılacağını da Roblox oyunumda bir robotun nasıl yönetileceğini de böyle düşünüyorum."],
+    ["Yazılım geliştirici · Ankara","Yağız","Özdemir.","IT destek geçmişi olan bir yazılımcıyım. Web uygulamaları ve oyun geliştiriyorum; şu an odağım yapay zekâ mühendisliği."],
+    ["Hakkımda","Kod ve","merak.","Teknik destek bana önce kullanıcının nerede takıldığını sormayı öğretti. DeskFlow’da bir destek talebini açarken de oyunumda ilk robotu çıkarırken de aynı soruyla başlıyorum."],
     ["Yolculuğum","Deneyim","ve eğitim.","Bilkent Kurumsal Çözümler’de Zirve kullanıcılarına yazılım desteği verdim. BilgeAdam’da front-end geliştirme eğitimi aldım."],
     ["Seçili çalışmalar","Projelerim.","","Web analizi, teknik destek ve oyun geliştirme üzerine üç projem."],
     ["İnteraktif deneyler","AI Lab","","Asistana beni sor ya da bir destek talebi seçip k-NN modelinin öncelik tahminini gör."],

@@ -87,12 +87,12 @@ export function Skills({en}:{en:boolean}){
     ["Software development","I build web interfaces and use Node.js and SQLite for local applications like WebScope.","JavaScript · TypeScript · HTML · CSS · Node.js · SQLite"],
     ["IT support","I helped Zirve users troubleshoot software issues. DeskFlow brings ticket tracking and service targets together.","Help desk · Troubleshooting · ITSM · SLA"],
     ["AI engineering","I’m studying AI engineering. In the lab I explore how small changes to inputs affect a classifier.","k-NN · Classification · AI-assisted development"],
-    ["Game development","I’m designing rescue missions and robot upgrades in Roblox Studio.","Luau · Roblox Studio · UI design"]
+    ["Game development","Build a Rescue Robot, my Roblox game, is live. I write its robot mechanics and interface in Luau.","Luau · Roblox Studio · UI design"]
   ]:[
     ["Yazılım geliştirme","Web arayüzleri geliştiriyorum. WebScope gibi yerel uygulamalarda Node.js ve SQLite kullanıyorum.","JavaScript · TypeScript · HTML · CSS · Node.js · SQLite"],
     ["Teknik destek","Zirve kullanıcılarının yazılım sorunlarını çözmelerine yardımcı oldum. DeskFlow’da talep takibini ve hizmet hedeflerini aynı ekranda topladım.","Kullanıcı desteği · Sorun giderme · ITSM · SLA"],
     ["Yapay zekâ mühendisliği","Yapay zekâ mühendisliği eğitimi alıyorum. AI Lab’de girdi değerlerinin sınıflandırma sonucunu nasıl değiştirdiğini inceliyorum.","k-NN · Sınıflandırma · Yapay zekâ destekli geliştirme"],
-    ["Oyun geliştirme","Roblox Studio’da kurtarma görevleri ve robot geliştirme mekanikleri tasarlıyorum.","Luau · Roblox Studio · Arayüz tasarımı"]
+    ["Oyun geliştirme","Roblox Studio’da geliştirdiğim Build a Rescue Robot yayında; robot mekaniklerini ve arayüzü Luau ile yazıyorum.","Luau · Roblox Studio · Arayüz tasarımı"]
   ];
   return <><h2 id="detail-title">{en?"Skills & tools":"Yetenekler ve araçlar"}</h2>
     {rows.map(([title,desc,stack],i)=><section className="skill-line" key={title}><h3>0{i+1} / {title}</h3><p>{desc}</p><small>{stack}</small></section>)}</>;

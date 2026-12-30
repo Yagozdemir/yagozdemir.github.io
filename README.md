@@ -15,7 +15,7 @@ Yazılım projelerimi, teknik destek deneyimimi ve yapay zekâ üzerine çalış
 - **Terminal** — Üst menüden veya `~` tuşuyla açılır. `whoami`, `projects`, `skills`, `lab`, `chat` ve `help` komutlarını deneyebilirsin.
 - **GitHub hareketleri** — Panel açıldığında herkese açık depoları ve seçilen deponun son değişikliklerini GitHub API üzerinden getirir.
 
-Yön tuşlarıyla sahneler arasında gezinebilir, **Home** ve **End** ile ilk ve son sahneye geçebilirsin. Sisteminde hareketi azaltma tercihi açıksa içerik animasyonsuz gösterilir.
+Yön tuşlarıyla sahneler arasında gezinebilir, **Home** ve **End** ile ilk ve son sahneye geçebilirsin. Animasyonlar sistemin hareket ayarından bağımsız çalışır.
 
 ## Seçili projeler
 
@@ -23,7 +23,7 @@ Yön tuşlarıyla sahneler arasında gezinebilir, **Home** ve **End** ile ilk ve
 | --- | --- | --- |
 | [WebScope](https://github.com/Yagozdemir/WebScope) | Web performansını ölçer ve iki raporu karşılaştırır. | Node.js, SQLite, Lighthouse |
 | [DeskFlow](https://github.com/Yagozdemir/DeskFlow) · [Demo](https://yagozdemir.github.io/DeskFlow/) | Destek taleplerini, SLA sürelerini ve ekipmanları takip eder. | JavaScript |
-| Build a Rescue Robot | Oyuncuların robot geliştirip kurtarma görevlerine çıktığı oyun. Geliştirme aşamasında. | Roblox Studio, Luau |
+| Build a Rescue Robot | Mars’ta robot kazıp üs kurulan oyun. [Roblox’ta yayında](https://www.roblox.com/games/120331963177308) (16+). | Roblox Studio, Luau |
 
 ## Yerel geliştirme
 
